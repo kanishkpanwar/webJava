@@ -60,6 +60,10 @@ public class products extends HttpServlet {
 					out.println("</tr>");
 					}
 				out.println("</table>");
+//				<button type="button" onclick="window.location.href='https://example.com';">
+//				  Go to Example
+//				</button>
+				out.println("<a href='addproducts.html' style='font-weight: bold; color: #007bff;'>➕ Add New Product to this Store</a>");
 				out.println("</body>");
 				out.println("<html>");
 				

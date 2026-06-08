@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Admin Panel</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0; 
+            padding: 0; 
+            background-color: #f4f6f9; 
+            display: flex;
+        }
+        /* Sidebar Navigation Layout */
+        .sidebar {
+            width: 260px;
+            background-color: #2c3e50;
+            color: white;
+            height: 100vh;
+            position: fixed;
+            padding-top: 20px;
+        }
+        .sidebar h3 {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #34495e;
+            margin-bottom: 20px;
+        }
+        .sidebar a {
+            display: block;
+            color: #bdc3c7;
+            padding: 15px 25px;
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+        .sidebar a:hover {
+            background-color: #34495e;
+            color: white;
+        }
+        .sidebar a.active {
+            background-color: #007bff;
+            color: white;
+        }
+        /* Main Workspace Window */
+        .main-content {
+            margin-left: 260px;
+            padding: 40px;
+            width: calc(100% - 260px);
+            box-sizing: border-box;
+        }
+        .form-container { 
+            max-width: 600px; 
+            background: white; 
+            padding: 35px; 
+            border-radius: 8px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+        }
+        h2 { 
+            color: #2c3e50; 
+            margin-top: 0;
+            margin-bottom: 25px; 
+            border-bottom: 2px solid #007bff; 
+            padding-bottom: 10px; 
+        }
+        .form-group { 
+            margin-bottom: 20px; 
+        }
+        label { 
+            display: block; 
+            margin-bottom: 8px; 
+            font-weight: 600; 
+            color: #4a5568; 
+        }
+        input[type="text"], input[type="number"], textarea { 
+            width: 100%; 
+            padding: 12px; 
+            border: 1px solid #cbd5e1; 
+            border-radius: 5px; 
+            box-sizing: border-box; 
+            font-size: 14px;
+            transition: border-color 0.2s;
+        }
+        input[type="text"]:focus, input[type="number"]:focus, textarea:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+        textarea { 
+            height: 100px; 
+            resize: vertical; 
+        }
+        .btn-submit { 
+            background-color: #007bff; 
+            color: white; 
+            padding: 14px 20px; 
+            border: none; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            width: 100%; 
+            font-size: 16px; 
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+        .btn-submit:hover { 
+            background-color: #0056b3; 
+        }
+        .status-message {
+            margin-bottom: 20px;
+            padding: 12px;
+            border-radius: 5px;
+            display: none;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h3>Store Admin Panel</h3>
+        <a href="category">📁 View Categories</a>
+        <a href="#" class="active">➕ Add New Product</a>
+        <a href="index.html">🚪 Logout</a>
+    </div>
+
+    <div class="main-content">
+        
+        <div id="statusAlert" class="status-message"></div>
+
+        <div class="form-container">
+            <h2>Add Product to Inventory Catalog</h2>
+            
+           <form action="Addproducts" method="POST">
+    <input type="number" name="categoryid" required>
+    <input type="text" name="productname" required>
+    <textarea name="productdescription" required></textarea>
+    <input type="text" name="productImageUrl" required>
+    <input type="number" step="0.01" name="productprice" required>
+    
+    <button type="submit">Save Product to Schema</button>
+</form>
+        </div>
+    </div>
+
+    <script>
+        // Optional logic check: Reads url query string attributes to display status updates 
+        const urlParams = new URLSearchParams(window.location.search);
+        const status = urlParams.get('status');
+        const alertBox = document.getElementById('statusAlert');
+        
+        if (status === 'failed' || status === 'error') {
+            alertBox.style.display = 'block';
+            alertBox.style.backgroundColor = '#fde8e8';
+            alertBox.style.color = '#9b1c1c';
+            alertBox.style.border = '1px solid #f8b4b4';
+            alertBox.innerText = '❌ Failed to update table records. Please verify input data formatting constraints.';
+        }
+    </script>
+</body>
+</html>
